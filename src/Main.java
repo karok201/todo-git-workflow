@@ -18,6 +18,7 @@ public class Main {
                 case "1" -> addTask(in);
                 case "2" -> showTasks();
                 case "3" -> deleteTask(in);
+                case "4" -> showHelp();
                 case "0" -> {
                     saveTasks();
                     System.out.println("До свидания!");
@@ -34,6 +35,7 @@ public class Main {
         System.out.println("1. Добавить задачу");
         System.out.println("2. Показать задачи");
         System.out.println("3. Удалить задачу");
+        System.out.println("4. Справка");
         System.out.println("0. Выход");
         System.out.print("> ");
     }
@@ -89,6 +91,12 @@ public class Main {
         }
         Task removed = tasks.remove(number - 1);
         System.out.println("Удалено: " + removed);
+    }
+
+    private static void showHelp() {
+        for (String line : Help.lines()) {
+            System.out.println("  " + line);
+        }
     }
 
     private static void loadTasks() {

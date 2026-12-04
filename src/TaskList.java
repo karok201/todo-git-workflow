@@ -25,6 +25,11 @@ public final class TaskList {
         return tasks.isEmpty();
     }
 
+    /** Удаляет задачу по номеру (с нуля) и возвращает её. */
+    public Task remove(int index) {
+        return tasks.remove(index);
+    }
+
     /** Строки для печати списка: «1. текст (до даты)» или «— список пуст —». */
     public List<String> numbered() {
         List<String> lines = new ArrayList<>();

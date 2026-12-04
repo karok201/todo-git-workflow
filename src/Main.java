@@ -82,6 +82,11 @@ public class Main {
             System.out.println("Это не номер: " + raw);
             return;
         }
+        if (number < 1 || number > tasks.size()) {
+            System.out.println("Нет задачи с номером " + number
+                    + ": в списке " + tasks.size() + " шт.");
+            return;
+        }
         Task removed = tasks.remove(number - 1);
         System.out.println("Удалено: " + removed);
     }

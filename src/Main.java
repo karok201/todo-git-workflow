@@ -1,11 +1,15 @@
+import java.io.IOException;
+import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.Scanner;
 
 public class Main {
     private static final TaskList tasks = new TaskList();
+    private static final TaskStorage storage = new TaskStorage(Path.of("tasks.txt"));
 
     public static void main(String[] args) {
+        loadTasks();
         Scanner in = new Scanner(System.in);
         while (true) {
             printMenu();
@@ -13,6 +17,7 @@ public class Main {
             switch (choice) {
                 case "1" -> addTask(in);
                 case "0" -> {
+                    saveTasks();
                     System.out.println("До свидания!");
                     return;
                 }
@@ -48,6 +53,24 @@ public class Main {
             System.out.println("Добавлено: " + task);
         } catch (IllegalArgumentException e) {
             System.out.println("Задача не добавлена: " + e.getMessage());
+        }
+    }
+
+    private static void loadTasks() {
+        try {
+            storage.load(tasks);
+            System.out.println("Загружено задач: " + tasks.size());
+        } catch (IOException | RuntimeException e) {
+            System.out.println("Не удалось прочитать tasks.txt: " + e.getMessage());
+        }
+    }
+
+    private static void saveTasks() {
+        try {
+            storage.save(tasks);
+            System.out.println("Задач сохранено: " + tasks.size());
+        } catch (IOException e) {
+            System.out.println("Не удалось записать tasks.txt: " + e.getMessage());
         }
     }
 }

@@ -2,7 +2,7 @@ import java.time.LocalDate;
 
 /** Одна задача списка: текст и срок выполнения (срок может отсутствовать). */
 public final class Task {
-    private static final String SEPARATOR = "|";
+    private static final char SEPARATOR = '|';
 
     private final String text;
     private final LocalDate deadline;
@@ -23,18 +23,44 @@ public final class Task {
         return deadline;
     }
 
-    /** Строка задачи в файле: поля через «|», срок в формате ISO. */
+    /**
+     * Строка задачи в файле: экранированный текст и срок через «|».
+     * Разделитель выбран при слиянии веток: он не встречается в обычном тексте,
+     * а если встретится, то экранируется обратной косой чертой.
+     */
     public String toLine() {
         String date = deadline == null ? "" : deadline.toString();
-        return text + " " + SEPARATOR + " " + date;
+        return escape(text) + SEPARATOR + date;
     }
 
-    /** Разбирает строку файла на поля. */
+    /** Восстанавливает задачу из строки файла. */
     public static Task fromLine(String line) {
-        String[] parts = line.split("\\s*\\|\\s*", 2);
-        LocalDate deadline = parts.length > 1 && !parts[1].isEmpty()
-                ? LocalDate.parse(parts[1]) : null;
-        return new Task(parts[0], deadline);
+        int index = separatorIndex(line);
+        String text = index < 0 ? line : line.substring(0, index);
+        String date = index < 0 ? "" : line.substring(index + 1).trim();
+        LocalDate deadline = date.isEmpty() ? null : LocalDate.parse(date);
+        return new Task(unescape(text), deadline);
+    }
+
+    /** Позиция первого неэкранированного разделителя или -1. */
+    private static int separatorIndex(String line) {
+        for (int i = 0; i < line.length(); i++) {
+            char current = line.charAt(i);
+            if (current == '\\') {
+                i++;
+            } else if (current == SEPARATOR) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    private static String escape(String value) {
+        return value.replace("\\", "\\\\").replace(String.valueOf(SEPARATOR), "\\" + SEPARATOR);
+    }
+
+    private static String unescape(String value) {
+        return value.replace("\\" + SEPARATOR, String.valueOf(SEPARATOR)).replace("\\\\", "\\");
     }
 
     @Override

@@ -20,4 +20,21 @@ public final class TaskList {
     public int size() {
         return tasks.size();
     }
+
+    public boolean isEmpty() {
+        return tasks.isEmpty();
+    }
+
+    /** Строки для печати списка: «1. текст (до даты)» или «— список пуст —». */
+    public List<String> numbered() {
+        List<String> lines = new ArrayList<>();
+        if (tasks.isEmpty()) {
+            lines.add("— список пуст —");
+            return lines;
+        }
+        for (int i = 0; i < tasks.size(); i++) {
+            lines.add((i + 1) + ". " + tasks.get(i));
+        }
+        return lines;
+    }
 }

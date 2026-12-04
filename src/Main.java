@@ -16,6 +16,7 @@ public class Main {
             String choice = in.nextLine().trim();
             switch (choice) {
                 case "1" -> addTask(in);
+                case "2" -> showTasks();
                 case "0" -> {
                     saveTasks();
                     System.out.println("До свидания!");
@@ -30,6 +31,7 @@ public class Main {
         System.out.println();
         System.out.println("Менеджер задач");
         System.out.println("1. Добавить задачу");
+        System.out.println("2. Показать задачи");
         System.out.println("0. Выход");
         System.out.print("> ");
     }
@@ -53,6 +55,13 @@ public class Main {
             System.out.println("Добавлено: " + task);
         } catch (IllegalArgumentException e) {
             System.out.println("Задача не добавлена: " + e.getMessage());
+        }
+    }
+
+    private static void showTasks() {
+        System.out.println("Задачи (" + tasks.size() + "):");
+        for (String line : tasks.numbered()) {
+            System.out.println("  " + line);
         }
     }
 

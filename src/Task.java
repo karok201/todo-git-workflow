@@ -2,6 +2,8 @@ import java.time.LocalDate;
 
 /** Одна задача списка: текст и срок выполнения (срок может отсутствовать). */
 public final class Task {
+    private static final String SEPARATOR = "|";
+
     private final String text;
     private final LocalDate deadline;
 
@@ -21,14 +23,18 @@ public final class Task {
         return deadline;
     }
 
-    /** Строка для хранения в файле. */
+    /** Строка задачи в файле: поля через «|», срок в формате ISO. */
     public String toLine() {
-        return text;
+        String date = deadline == null ? "" : deadline.toString();
+        return text + " " + SEPARATOR + " " + date;
     }
 
-    /** Восстанавливает задачу из строки файла. */
+    /** Разбирает строку файла на поля. */
     public static Task fromLine(String line) {
-        return new Task(line, null);
+        String[] parts = line.split("\\s*\\|\\s*", 2);
+        LocalDate deadline = parts.length > 1 && !parts[1].isEmpty()
+                ? LocalDate.parse(parts[1]) : null;
+        return new Task(parts[0], deadline);
     }
 
     @Override
